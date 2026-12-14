@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Integration — Taha Yasin</title>
+<meta name="claude:search" content="Interactive scroll-driven publication on integration for a foundational mathematics course. Includes a Riemann sum explorer, worked problems with live area graphs, a rule explorer and a timed practice assessment. Swiss editorial style in teal on paper white, with dark mode.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Inter+Tight:wght@400;600;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f1ec;--ink:#1c1d1f;--mute:#6c6e70;--rule:#1c1d1f30;--acc:#0e6b63;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1213;--ink:#e9e7e1;--mute:#8b9091;--rule:#e9e7e133;--acc:#42c4b3}}
+:root[data-theme="dark"]{--bg:#0f1213;--ink:#e9e7e1;--mute:#8b9091;--rule:#e9e7e133;--acc:#42c4b3}
+*{box-sizing:border-box;margin:0}html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.55 'Newsreader',Georgia,serif}
+.mono{font:400 12px 'JetBrains Mono',monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,56px)}
+#bar{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:0 50%;z-index:50}
+header.hero{height:170vh;position:relative}
+.stick{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:28px clamp(18px,4vw,56px)}
+.stick svg{position:absolute;inset:0;width:100%;height:100%}
+.meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;position:relative;z-index:2}
+h1{font:800 clamp(52px,15vw,225px)/.84 'Inter Tight',sans-serif;letter-spacing:-.055em;position:relative;z-index:2;overflow:hidden;padding-bottom:.06em}
+h1 span{display:inline-block}
+.lede{max-width:36ch;position:relative;z-index:2;font-size:clamp(18px,2vw,24px);margin-top:14px}
+.sans,.big,h2,.qt,.opt,button,input{font-family:'Inter Tight',sans-serif}
+section{border-top:1px solid var(--ink);padding:clamp(48px,9vw,110px) 0}
+.big{font:800 clamp(30px,5.2vw,74px)/.98;letter-spacing:-.045em;max-width:17ch}.big em{font-style:normal;color:var(--acc)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);margin-top:44px;align-items:start}
+.ph{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;margin-bottom:48px}
+.ph .no{grid-column:1/4;font:800 clamp(80px,14vw,200px)/.8 'Inter Tight';letter-spacing:-.06em;color:var(--acc)}
+.ph h2{grid-column:4/13;font:800 clamp(34px,6vw,84px)/.95 'Inter Tight';letter-spacing:-.04em}
+.ph p{grid-column:4/11;margin-top:16px;color:var(--mute)}
+.q{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,80px);padding:44px 0;border-top:1px solid var(--rule)}
+.fig{position:sticky;top:max(12px,env(safe-area-inset-top,0px));align-self:start;height:fit-content;max-height:calc(100vh - 24px);background:var(--bg);z-index:5}.q .step{min-height:38vh}.fig svg{max-height:44vh}.read div{padding:3px 0;font-size:14px}.fig .ctl{margin-top:6px}.q .ans{margin-bottom:20vh}.q{align-items:start}
+.fig svg{width:100%;height:auto;display:block;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.ctl{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center;margin-top:10px}.ctl input{accent-color:var(--acc);width:100%}.ctl b{font:400 13px 'JetBrains Mono';min-width:4ch}
+.read{margin-top:12px;border-top:1px solid var(--rule)}.read div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--rule);font-size:15px;align-items:center}.read .mono{flex:none}.read b{font-weight:400;text-align:right}
+.qt{font:600 clamp(20px,2.2vw,26px)/1.35;letter-spacing:-.01em;margin:8px 0 18px}
+.rule{display:inline-block;border:1px solid var(--ink);padding:2px 8px;margin-bottom:6px}
+.step{margin:14px 0;padding-left:44px;position:relative}.step:before{content:attr(data-n);position:absolute;left:0;top:2px;font:12px 'JetBrains Mono';color:var(--acc)}
+.m{font:italic 400 1.18em/1.9 'Newsreader',serif;display:block;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;font-size:.9em;line-height:1.15}.fr i{border-bottom:1px solid currentColor;padding:0 .2em}.fr em{font-style:italic;padding:0 .2em}
+.in{position:relative;display:inline-block;font-size:1.45em;line-height:1;margin-right:.65em;font-style:normal;vertical-align:-.1em}.in sub,.in sup{position:absolute;left:.62em;font-size:.4em;line-height:1;font-style:normal}.in sup{top:-.15em}.in sub{bottom:-.15em}
+.ans{border-top:3px solid var(--acc);border-bottom:1px solid var(--ink);padding:10px 0;margin-top:22px}.ans .m{font-size:1.35em;font-weight:600}
+button,.opt{font:600 12px 'Inter Tight';letter-spacing:.06em;text-transform:uppercase;background:none;color:var(--ink);border:1px solid var(--ink);border-radius:0;padding:9px 14px;cursor:pointer}
+button:hover,.opt:hover{background:var(--ink);color:var(--bg)}button:focus-visible,.opt:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.opt{display:block;width:100%;text-align:left;text-transform:none;font:400 17px 'Newsreader',serif;letter-spacing:0;margin:-1px 0 0;padding:10px 14px}.opt.on{border-left:6px solid var(--acc)}.opt.ok{background:var(--acc);color:var(--bg)}.opt.no{text-decoration:line-through;opacity:.6}
+input[type=text]{font:400 16px 'JetBrains Mono';background:none;color:var(--ink);border:0;border-bottom:2px solid var(--ink);padding:8px 2px;width:100%;max-width:300px;border-radius:0}
+.seg{display:flex;gap:0;margin-top:12px}.seg button{margin-right:-1px}.seg .on{background:var(--ink);color:var(--bg)}
+.rx{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,80px);margin-top:44px}
+.tabs button{display:flex;gap:14px;width:100%;text-align:left;border:0;border-top:1px solid var(--rule);padding:14px 0;font:800 clamp(20px,2.6vw,34px)/1 'Inter Tight';text-transform:none;letter-spacing:-.03em}.tabs button span{font:12px 'JetBrains Mono';color:var(--mute);letter-spacing:0}
+.tabs button.on{color:var(--acc)}.tabs button:hover{background:none;color:var(--acc)}
+#rd .f{font:italic 400 clamp(22px,3.4vw,44px)/1.5 'Newsreader';margin:8px 0 16px;display:block}
+.blk{border-top:1px solid var(--rule);padding:14px 0}
+.fb{display:block;min-height:1.5em;margin-top:10px;font-size:16px}.fb.g{color:var(--acc)}
+.row{display:grid;grid-template-columns:90px 1fr;gap:16px;border-top:1px solid var(--rule);padding:30px 0}.row .qt{margin-top:0}
+.tools{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.sol{margin-top:12px;padding-left:14px;border-left:3px solid var(--acc);display:none}
+.bar{height:10px;background:var(--rule);margin:4px 0 14px}.bar i{display:block;height:100%;background:var(--acc)}
+footer{border-top:1px solid var(--ink);padding:48px 0 70px}footer .big{font-size:clamp(28px,4.4vw,60px);max-width:none}footer .mono{margin-top:8px}
+@media(max-width:820px){.q,.two,.rx{grid-template-columns:1fr}.fig{top:env(safe-area-inset-top,0px);padding:8px 0}.q .step{min-height:24vh}.ph .no,.ph h2,.ph p{grid-column:1/13}.hero{height:150vh}.row{grid-template-columns:1fr;gap:6px}}
+@media print{@page{size:A4;margin:16mm}:root{--bg:#fff;--ink:#000;--mute:#555;--rule:#bbb;--acc:#0a5650}
+body{font-size:10.5pt}header.hero{height:auto}.stick{position:static;height:auto;gap:10mm}.stick svg,.ctl,.seg,#bar,#practice,#assess,.tools,.rx .tabs{display:none}h1{font-size:60pt}
+.fig{position:static}.q{grid-template-columns:1fr 1.4fr;gap:8mm;break-inside:avoid;padding:6mm 0}section.p{break-before:page;padding:0}.ph{margin-bottom:6mm}.ph .no{font-size:48pt}.ph h2{font-size:24pt}.two{grid-template-columns:1fr 1fr}*{animation:none!important;transform:none!important;opacity:1!important}}
+</style></head><body>
+<div id="bar"></div>
+<header class="hero"><div class="stick">
+<svg id="hsv" viewBox="0 0 1600 900" preserveAspectRatio="none"></svg>
+<div class="meta mono"><span>Foundational Mathematics</span><span>Integration</span><span id="hro"></span></div>
+<div><h1 id="t" aria-label="Integration"></h1><p class="lede">Integration measures accumulation: add up infinitely many infinitely thin slices and a curved area becomes a number.</p></div>
+</div></header>
+<main class="wrap">
+<section id="def"><span class="mono">01 — Definition</span>
+<p class="big">Slice the area. Thin the slices. The sum <em>settles</em>.</p>
+<div class="two"><div><p>Take <i>f(x) = x²</i> on [0, 2]. Cut the region beneath it into <i>n</i> strips and add up rectangle areas. As <i>n</i> grows the width Δx = 2/n shrinks and the sum converges on
+<span class="m"><span class="in">∫<sub>0</sub><sup>2</sup></span>x<sup>2</sup> dx = {x^3|3} evaluated 0 to 2 = {8|3}</span></p>
+<div class="ctl"><span class="mono">n</span><input id="rn" type="range" min="1" max="200" value="4" aria-label="Number of rectangles"><b id="rnv"></b></div>
+<div class="seg" id="rm"><button data-m="0">Left</button><button data-m="1" class="on">Midpoint</button><button data-m="2">Right</button></div><div class="tools"><button id="rp">Play 1 → 200</button></div>
+<div class="read" id="rr"></div></div><div class="fig" style="position:static"><svg id="rg" viewBox="0 0 600 400" role="img" aria-label="Rectangles under y = x squared"></svg></div></div></section>
+<section class="p" id="parts"></section>
+<section id="rules"><span class="mono">03 — Rule explorer</span><p class="big">Seven moves cover almost everything.</p>
+<div class="rx"><div class="tabs" id="rt"></div><div id="rd"></div></div></section>
+<footer><span class="mono">Instructor</span><p class="big">Sir Khawar Hassan</p><br><span class="mono">Student</span><p class="big">Taha Yasin</p><p class="mono">ID 2601953 · BSDAS 1-B · Foundational Mathematics</p></footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+const NS='http://www.w3.org/2000/svg',$=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches,E=Math.E;
+const M=s=>s.replace(/∫\[([^|\]]*)\|([^\]]*)\]/g,'<span class="in">∫<sub>$1</sub><sup>$2</sup></span>').replace(/\{([^{}|]+)\|([^{}]+)\}/g,'<span class="fr"><i>$1</i><em>$2</em></span>').replace(/\^\(([^)]*)\)/g,'<sup>$1</sup>').replace(/\^(-?\w+)/g,'<sup>$1</sup>').replace(/\*/g,'·');
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+const sh=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const fm=v=>Math.abs(v)>=1e4?v.toExponential(2):v.toFixed(4);
+const simp=(f,a,b,n=400)=>{const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=f(a+i*h)*(i%2?4:2);return s*h/3};
+const clip=(svg,x,y,w,h)=>{const c=el('clipPath',{id:'c'+Math.random().toString(36).slice(2)},svg);el('rect',{x,y,width:w,height:h},c);return c.id};
+// area graph
+function AG(svg,f,D,W=600,H=400){
+ svg.innerHTML='';const cid=clip(svg,30,24,W-60,H-48),ax=el('line',{stroke:'var(--ink)','stroke-width':.8},svg),
+ pf=el('path',{fill:'var(--acc)',opacity:.3},svg),nf=el('path',{fill:'var(--mute)',opacity:.3},svg),
+ l1=el('line',{stroke:'var(--acc)','stroke-width':1.5,'stroke-dasharray':'4 3'},svg),l2=el('line',{stroke:'var(--acc)','stroke-width':1.5,'stroke-dasharray':'4 3'},svg),
+ c=el('path',{fill:'none',stroke:'var(--ink)','stroke-width':2.2,'clip-path':`url(#${cid})`},svg),g={curve:c};const hh=()=>el('circle',{r:9,fill:'var(--acc)',stroke:'var(--bg)','stroke-width':2,style:'cursor:ew-resize'},svg),H1=hh(),H2=hh(),hl=el('line',{stroke:'var(--mute)','stroke-width':1,'stroke-dasharray':'2 3',opacity:0},svg),hd=el('circle',{r:4.5,fill:'var(--ink)',opacity:0},svg),ht=el('text',{'font-size':13,'font-family':'JetBrains Mono,monospace',fill:'var(--ink)',opacity:0},svg);g.hov=x=>{if(x==null){[hl,hd,ht].forEach(e=>e.setAttribute('opacity',0));return}const y=f(x,g.pp),px=g.X(x);hl.setAttribute('x1',px);hl.setAttribute('x2',px);hl.setAttribute('y1',24);hl.setAttribute('y2',H-24);hd.setAttribute('cx',px);hd.setAttribute('cy',g.Y(y));ht.setAttribute('x',px>W-170?px-165:px+8);ht.setAttribute('y',38);ht.textContent=`f(${x.toFixed(2)}) = ${y.toFixed(3)}`;[hl,hd,ht].forEach(e=>e.setAttribute('opacity',1))};
+ g.up=(a,b,p)=>{let lo=0,hi=0;const N=240,pts=[];for(let i=0;i<=N;i++){const x=D[0]+(D[1]-D[0])*i/N,y=f(x,p);pts.push([x,y]);if(isFinite(y)){lo=Math.min(lo,y);hi=Math.max(hi,y)}}
+  const pad=(hi-lo)*.1||1;lo-=pad;hi+=pad;const X=x=>30+(x-D[0])/(D[1]-D[0])*(W-60),Y=y=>H-24-(y-lo)/(hi-lo)*(H-48);
+  c.setAttribute('d','M'+pts.map(q=>X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join('L'));
+  ax.setAttribute('x1',30);ax.setAttribute('x2',W-30);ax.setAttribute('y1',Y(0));ax.setAttribute('y2',Y(0));
+  const s=Math.min(a,b),e=Math.max(a,b),k=100,pp=[],np=[];for(let i=0;i<=k;i++){const x=s+(e-s)*i/k,y=f(x,p);pp.push(X(x).toFixed(1)+','+Y(Math.max(y,0)).toFixed(1));np.push(X(x).toFixed(1)+','+Y(Math.min(y,0)).toFixed(1))}
+  const z=Y(0);pf.setAttribute('d',`M${X(s)},${z}L${pp.join('L')}L${X(e)},${z}Z`);nf.setAttribute('d',`M${X(s)},${z}L${np.join('L')}L${X(e)},${z}Z`);
+  g.X=X;g.Y=Y;g.pp=p;H1.setAttribute('cx',X(a));H1.setAttribute('cy',z);H2.setAttribute('cx',X(b));H2.setAttribute('cy',z);[[l1,a],[l2,b]].forEach(([l,x])=>{l.setAttribute('x1',X(x));l.setAttribute('x2',X(x));l.setAttribute('y1',z);l.setAttribute('y2',Y(f(x,p)))})};return g}
+// problems
+const P=[
+{id:'∫',t:'Area Under a Curve',d:'The Fundamental Theorem: antiderivative at the top minus antiderivative at the bottom.',f:x=>3*Math.sqrt(x)-2/(x*x),F:x=>2*x**1.5+2/x,fs:()=>'3√x − {2|x^2}',Fs:()=>'2x^(3/2) + {2|x} + C',D:[.4,5],lo:1,hi:4,
+q:'Evaluate ∫[1|4] (3√x − {2|x^2}) dx. Drag the bounds to watch the area change.',r:'Fundamental Theorem of Calculus',
+s:['Rewrite with exponents: 3x^(1/2) − 2x^(-2).','Integrate: 3·{x^(3/2)|3/2} − 2·{x^(-1)|-1} = 2x^(3/2) + {2|x}.','F(4) = 2(8) + {2|4} = 16.5  and  F(1) = 2 + 2 = 4.','Subtract: F(4) − F(1) = 16.5 − 4 = 12.5.'],a:'∫[1|4] = {25|2} = 12.5'},
+];
+const root=$('#parts');
+P.forEach((p,i)=>{const w=document.createElement('div');w.innerHTML=`<div class="ph"><div class="no">${p.id}</div><h2>${p.t}</h2><p>${p.d}</p></div>`;
+ const d=document.createElement('article');d.className='q';const L=p.D;
+ d.innerHTML=`<div class="fig"><svg role="img" aria-label="Shaded area under the curve for the worked problem"></svg><span class="mono" style="display:block;margin-top:6px">Drag on the graph to move the nearest bound · hover to read f(x)</span><div class="ctl"><span class="mono">a</span><input type="range" min="${L[0]}" max="${L[1]}" step="${(L[1]-L[0])/300}" value="${p.lo}"><b></b><span class="mono">b</span><input type="range" min="${L[0]}" max="${L[1]}" step="${(L[1]-L[0])/300}" value="${p.hi}"><b></b>${p.p?`<span class="mono">${p.p.n}</span><input type="range" min="${p.p.min}" max="${p.p.max}" step=".01" value="${p.p.v}"><b></b>`:''}</div>
+ <div class="read"><div><span class="mono">f(x)</span><b class="m">${M(p.fs(1))}</b></div><div><span class="mono">F(x)</span><b class="m">${M(p.Fs(1))}</b></div><div><span class="mono">F(b) − F(a)</span><b></b></div><div><span class="mono">numeric check</span><b></b></div></div></div>
+ <div><span class="mono">Worked problem</span><p class="qt">${M(p.q)}</p><span class="mono rule">${p.r}</span>${p.s.map((l,j)=>`<div class="step" data-n="0${j+1}"><span class="m">${M(l)}</span></div>`).join('')}<div class="ans"><span class="mono">Answer</span><span class="m">${M(p.a)}</span></div></div>`;
+ w.appendChild(d);root.appendChild(w);const svg=d.querySelector('svg'),g=AG(svg,p.f,L),ins=[...d.querySelectorAll('input')],bs=[...d.querySelectorAll('.ctl b')],rb=[...d.querySelectorAll('.read b')];
+ const up=()=>{const a=+ins[0].value,b=+ins[1].value,k=p.p?+ins[2].value:1;g.up(a,b,k);bs[0].textContent=a.toFixed(2);bs[1].textContent=b.toFixed(2);if(p.p)bs[2].textContent=k.toFixed(2);
+  rb[0].innerHTML=M(p.fs(k));rb[1].innerHTML=M(p.Fs(k));rb[2].textContent=fm(p.F(b,k)-p.F(a,k));rb[3].textContent=fm(simp(x=>p.f(x,k),a,b))};
+ let dr=-1;const xv=e=>{const q=svg.getBoundingClientRect();return L[0]+((e.clientX-q.left)/q.width*600-30)/540*(L[1]-L[0])};svg.style.touchAction='pan-y';
+ const mv=e=>{const x=Math.max(L[0],Math.min(L[1],xv(e)));if(dr>=0){ins[dr].value=x;up()}g.hov(x)};
+ svg.addEventListener('pointerdown',e=>{const x=xv(e);dr=Math.abs(x-ins[0].value)<=Math.abs(x-ins[1].value)?0:1;svg.setPointerCapture(e.pointerId);mv(e)});
+ svg.addEventListener('pointermove',mv);svg.addEventListener('pointerup',()=>dr=-1);svg.addEventListener('pointerleave',()=>{if(dr<0)g.hov(null)});
+ ins.forEach(i=>{i.style.touchAction='pan-y';['input','change'].forEach(ev=>i.addEventListener(ev,()=>{try{up()}catch(e){console.error(e)}}))});up();d._g=g});
+// riemann
+(()=>{const svg=$('#rg'),W=600,H=400,f=x=>x*x,X=x=>40+x/2*520,Y=y=>H-34-y/4.4*(H-60);let mode=1;
+ el('line',{x1:30,x2:570,y1:Y(0),y2:Y(0),stroke:'var(--ink)','stroke-width':.8},svg);
+ const rc=el('path',{fill:'var(--acc)','fill-opacity':.28,stroke:'var(--acc)'},svg);
+ el('path',{d:'M'+Array.from({length:101},(_,i)=>X(i/50).toFixed(1)+','+Y(f(i/50)).toFixed(1)).join('L'),fill:'none',stroke:'var(--ink)','stroke-width':2.2},svg);
+ const n_=$('#rn');function u(){const n=+n_.value,dx=2/n;let d='',s=0;for(let i=0;i<n;i++){const x=i*dx,xs=mode==0?x:mode==1?x+dx/2:x+dx,y=f(xs);s+=y*dx;d+=`M${X(x)},${Y(0)}V${Y(y)}H${X(x+dx)}V${Y(0)}Z`}
+  rc.setAttribute('d',d);rc.setAttribute('stroke-width',n>60?0:1);$('#rnv').textContent=n;
+  $('#rr').innerHTML=`<div><span class="mono">Δx = 2/n</span><b>${dx.toFixed(4)}</b></div><div><span class="mono">Riemann estimate</span><b>${s.toFixed(5)}</b></div><div><span class="mono">exact 8/3</span><b>${(8/3).toFixed(5)}</b></div><div><span class="mono">error</span><b>${Math.abs(s-8/3).toExponential(2)}</b></div>`}
+ n_.oninput=u;document.querySelectorAll('#rm button').forEach(b=>b.onclick=()=>{mode=+b.dataset.m;document.querySelectorAll('#rm button').forEach(x=>x.classList.toggle('on',x==b));u()});
+ $('#rp').onclick=()=>{const o={v:1};gsap&&gsap.to(o,{v:200,duration:6,ease:'power2.in',onUpdate:()=>{n_.value=Math.round(o.v);u()}})};u()})();
+// rules
+const R=[
+{n:'Power Rule',f:'∫x^n dx = {x^(n+1)|n + 1} + C   (n ≠ −1)',p:'Add one to the exponent, then divide by the new exponent. It undoes the differentiation power rule.',x:'∫x^5 dx = {x^6|6} + C',q:'∫√x dx =',o:['{2|3}x^(3/2) + C','{1|2}x^(-1/2) + C','{3|2}x^(3/2) + C']},
+{n:'Constant Rule',f:'∫k dx = kx + C      ∫k·f(x) dx = k∫f(x) dx',p:'A constant is x⁰, so it integrates to kx. A constant multiplier simply waits outside the integral.',x:'∫7 dx = 7x + C;   ∫5x^2 dx = {5x^3|3} + C',q:'∫4 dx =',o:['4x + C','4 + C','{4x^2|2} + C']},
+{n:'Sum Rule',f:'∫[f(x) ± g(x)] dx = ∫f dx ± ∫g dx',p:'Integrate term by term. One constant +C covers the whole answer.',x:'∫(x^2 + 3x) dx = {x^3|3} + {3x^2|2} + C',q:'∫(4x^3 − 2x) dx =',o:['x^4 − x^2 + C','12x^2 − 2 + C','x^4 − 2x^2 + C']},
+{n:'Exponential Rule',f:'∫e^x dx = e^x + C     ∫e^(kx) dx = {e^(kx)|k} + C',p:'e^x is its own antiderivative. A constant multiplying x in the exponent comes out as a divisor.',x:'∫e^(3x) dx = {e^(3x)|3} + C',q:'∫2e^(4x) dx =',o:['{e^(4x)|2} + C','8e^(4x) + C','2e^(4x) + C']},
+{n:'Trigonometric',f:'∫sin x dx = −cos x + C     ∫cos x dx = sin x + C     ∫sec^2 x dx = tan x + C',p:'Read the derivative table backwards. The minus sign on sine is the one to remember.',x:'∫(sin x + cos x) dx = −cos x + sin x + C',q:'∫sin(2x) dx =',o:['−{cos(2x)|2} + C','{cos(2x)|2} + C','−cos(2x) + C']},
+{n:'Substitution',f:'∫f(g(x))·g′(x) dx = ∫f(u) du',p:'Spot an inner function whose derivative also appears. Name it u, swap dx for du, integrate in u, then put x back.',w:[['Spot the inner function','∫2x cos(x^2) dx — the inner function is x^2; its derivative 2x sits beside it.'],['Let u = x²','u = x^2   ⇒   du = 2x dx'],['Swap everything into u','∫cos u du'],['Integrate','sin u + C'],['Back-substitute','sin(x^2) + C.  Check: cos(x^2)·2x ✓']]},
+{n:'By Parts',f:'∫u dv = uv − ∫v du',p:'For products that substitution cannot untangle. Choose u to simplify when differentiated: Log, Inverse trig, Algebraic, Trig, Exponential (LIATE).',w:[['Choose u and dv','∫x cos x dx:   u = x,   dv = cos x dx'],['Differentiate u, integrate dv','du = dx,   v = sin x'],['Assemble uv − ∫v du','x sin x − ∫sin x dx'],['Integrate what remains','x sin x + cos x + C'],['Check','d/dx(x sin x + cos x) = sin x + x cos x − sin x = x cos x ✓']]}];
+const rt=$('#rt'),rd=$('#rd');
+function show(i){const r=R[i];[...rt.children].forEach((b,j)=>b.classList.toggle('on',j==i));
+ let h=`<span class="mono">Rule ${String(i+1).padStart(2,'0')}</span><span class="f">${M(r.f)}</span><p>${r.p}</p>`;
+ if(r.x)h+=`<div class="blk"><span class="mono">Worked example</span><span class="m">${M(r.x)}</span></div><div class="blk"><span class="mono">Try it</span><p class="qt" style="margin:6px 0 10px">${M(r.q)}</p><div id="ro"></div><span class="fb" id="rf"></span></div>`;
+ else h+=`<div class="blk"><div id="ws"></div><div class="tools"><button id="wb">Next step</button><button id="wr">Restart</button></div></div>`;
+ rd.innerHTML=h;
+ if(r.x){const ro=$('#ro');sh(r.o.map((t,k)=>[t,k])).forEach(([t,k])=>{const b=document.createElement('button');b.className='opt';b.innerHTML=M(t);b.onclick=()=>{b.classList.add(k==0?'ok':'no');$('#rf').textContent=k==0?'Correct.':'Not quite — try another.';$('#rf').className='fb'+(k==0?' g':'')};ro.appendChild(b)})}
+ else{let k=0;const w=$('#ws'),draw=()=>{w.innerHTML=r.w.slice(0,k+1).map((s,j)=>`<div class="step" data-n="0${j+1}" style="opacity:${j==k?1:.45}"><b class="sans" style="font-size:15px">${s[0]}</b><span class="m">${M(s[1])}</span></div>`).join('');$('#wb').disabled=k>=r.w.length-1;if(!RM&&k)gsap.from(w.lastChild,{opacity:0,y:12,duration:.5})};
+  $('#wb').onclick=()=>{k++;draw()};$('#wr').onclick=()=>{k=0;draw()};draw()}
+ if(!RM)gsap.from('#rd>*',{opacity:0,y:10,duration:.4,stagger:.05})}
+R.forEach((r,i)=>{const b=document.createElement('button');b.innerHTML=`<span>0${i+1}</span>${r.n}`;b.onclick=()=>show(i);rt.appendChild(b)});show(0);
+// hero + motion
+const T=$('#t');'Integration'.split('').forEach(c=>{const s=document.createElement('span');s.textContent=c;T.appendChild(s)});
+const hv=$('#hsv'),W=1600,H=900,hf=x=>2.2+Math.sin(1.1*x)+.45*Math.sin(2.6*x+1),hX=x=>x/10*W,hY=y=>H-70-y*170;
+const hc=clip(hv,0,0,0,H),hg=el('g',{'clip-path':`url(#${hc})`},hv),hr=hv.querySelector('rect'),hfp=el('path',{fill:'var(--acc)',opacity:.3},hg),
+hp=el('path',{d:'M'+Array.from({length:301},(_,i)=>hX(i/30).toFixed(1)+','+hY(hf(i/30)).toFixed(1)).join('L'),fill:'none',stroke:'var(--ink)','stroke-width':2.5,'vector-effect':'non-scaling-stroke'},hg),
+hl=[0,1].map(()=>el('line',{stroke:'var(--acc)','stroke-width':2,'vector-effect':'non-scaling-stroke'},hg));
+function hs(t){const a=3.6-3.3*t,b=6.4+3.3*t,k=120,pt=[];for(let i=0;i<=k;i++){const x=a+(b-a)*i/k;pt.push(hX(x).toFixed(1)+','+hY(hf(x)).toFixed(1))}
+ hfp.setAttribute('d',`M${hX(a)},${hY(0)}L${pt.join('L')}L${hX(b)},${hY(0)}Z`);[a,b].forEach((x,i)=>{hl[i].setAttribute('x1',hX(x));hl[i].setAttribute('x2',hX(x));hl[i].setAttribute('y1',hY(0));hl[i].setAttribute('y2',hY(hf(x)))});
+ $('#hro').textContent=`∫ f dx, x from ${a.toFixed(1)} to ${b.toFixed(1)} = ${simp(hf,a,b).toFixed(2)}`}
+hs(0);
+if(!RM&&window.gsap){gsap.registerPlugin(ScrollTrigger);
+ gsap.from('#t span',{yPercent:110,rotate:6,duration:1.1,ease:'expo.out',stagger:.05});
+ gsap.to(hr,{attr:{width:W},duration:2.6,ease:'power2.inOut'});
+ ScrollTrigger.create({trigger:'.hero',start:'top top',end:'bottom bottom',scrub:.6,onUpdate:s=>hs(s.progress)});
+ ScrollTrigger.create({start:0,end:'max',onUpdate:s=>gsap.set('#bar',{scaleX:s.progress})});
+ document.querySelectorAll('.ph,.big').forEach(e=>gsap.from(e,{y:46,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 88%'}}));
+ document.querySelectorAll('.q').forEach(q=>{const c=q._g.curve,l=c.getTotalLength();gsap.fromTo(c,{strokeDasharray:l,strokeDashoffset:l},{strokeDashoffset:0,duration:1.6,ease:'power2.inOut',clearProps:'strokeDasharray,strokeDashoffset',scrollTrigger:{trigger:q,start:'top 70%'}});
+  q.querySelectorAll('.step').forEach(s=>gsap.from(s,{opacity:.12,x:16,scrollTrigger:{trigger:s,start:'top 88%',end:'top 60%',scrub:true}}))})}
+else{hr.setAttribute('width',W);hs(.6)}
+</script></body></html>
